@@ -37,7 +37,8 @@ var routes = $routes(Express) {
       user <- model.users.fromName(name);
       repo <- model.repos.search(user, repo);
       return _.sendJson(repo)
-    } else Future.of(_.sendJson({ error: 'Not authenticated' }))
+    } else 
+      Future.of(_.sendJson({ error: 'Not authenticated' }))
   }
 }
 ```
