@@ -40,8 +40,10 @@ var routes = [
 
 var auth_routes = routes.map(function(route) {
   return Express.wrap(function(handler) { return function(request) {
-    return request.session.isAuth?  handler(request)
-    :      /* otherwise */          Future.of(Express.send(401, {}, Express.text('Forbidden')))
+    if (request.session.isAuthenticated)
+      return handler(request)
+    else
+      return Future.of(Express.send(401, {}, Express.text('Forbidden')))
   }}, route)
 })
 
