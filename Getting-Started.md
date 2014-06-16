@@ -51,7 +51,8 @@ var app = Express.create(routes)
 // And we can bind it to some port and start receiving requests:
 Express.listen(8080, app).fork(
   function(error)  { throw error }
-, function(server) { console.log('Server started on port: ' + server.address.port) }
+, function(server) { 
+    console.log('Server started on port: ' + server.address.port) }
 )
 
 // Like Express, you can also run the server by using Node's
@@ -64,4 +65,4 @@ Finally, run the server with Node:
 $ node hello
 ```
 
-Try accessing http://localhost:8080/ and http://localhost:8080/Amazing%20Person :)
+Try accessing <http://localhost:8080/> and <http://localhost:8080/Amazing%20Person> :)
