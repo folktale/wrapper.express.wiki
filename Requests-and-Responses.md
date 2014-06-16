@@ -1,7 +1,9 @@
 The focus of the wrapper library is on the handling of requests and responses, which is the bulk of Express applications. For this, all route handlers are reifed into a `Route` component, which has the following type:
 
 ```hs
-Route :: method:String, spec:String|RegExp, handler:(Request → Future[Error, Response])
+Route :: method:String
+       , spec:String|RegExp
+       , handler:(Request → Future[Error, Response])
 ```
 
 The `method` should be one of the HTTP verbs supported by `Node.js`, typically this is `GET`, `POST`, `PUT`, `DELETE`, etc. (the case doesn't matter).
