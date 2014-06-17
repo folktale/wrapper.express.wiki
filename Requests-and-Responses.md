@@ -16,13 +16,26 @@ Finally, the `handler` should be a function that takes in an Express `Request` o
 
 The Response object determines how the wrapper will send the information back to the client who made the request. Having the handler return a single Response object as opposed to giving it a mutable object that can do side-effects everywhere. This makes it safer, more composable, and easier to reason about.
 
-A response can be one of two things:
+A response can be one of three things:
 
-  * __A redirect__: `Redirect(url: URL)`
+  * __A redirect__: 
+    ```hs
+    Redirect(url: URL)
+    ```
 
     This redirects the user to a different URL. You can pass anything that can be converted to a String (including Strings, obviously). For building URLs dinamically, you should strongly consider using something like [net.uri](http://github.com/folktale/net.uri), to do so safely.
 
-  * __Sending some content__: `Send(status: Int, headers: { String → String }, body: Content)`
+  * __Rendering a view__:
+    ```hs
+    Render(view: Path, options: Object)
+    ```
+
+    This renders a view and sends the result to the client.
+
+  * __Sending some content__: 
+    ```hs
+    Send(status: Int, headers: { String → String }, body: Content)
+    ```
 
     This sends some content to the client. You need to give the HTTP status of the response, and the Headers that should be sent down, and some `Content`. Currently the wrapper supports `Text(a)` values, which will send anything as a plain string, `Buffer(a)` values, which will send the contents of a Node [Buffer](http://nodejs.org/api/buffer.html) object, and `Value(a)`, which will send any JavaScript value as JSON (with the correct headers).
 
