@@ -21,7 +21,7 @@ var routes = [
     return Future.of(someResponse)
   }),
 
-  Express.pos('/:foo', function(request) {
+  Express.post('/:foo', function(request) {
     return Future.of(someResponse)
   })
 ]
